@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Totally Secure Website (not really)</title>
+  <style>
+    body { font-family: Arial; background:#111; color:#eee; padding:20px }
+    input, button { padding:8px; margin:5px }
+    .box { border:1px solid #444; padding:15px; margin-top:20px }
+  </style>
+</head>
+<body>
+
+<h1>Login Page</h1>
+<div class="box">
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="loginResult"></p>
+</div>
+
+<h1>Search</h1>
+<div class="box">
+  <input id="search" placeholder="Search something...">
+  <button onclick="search()">Search</button>
+  <div id="results"></div>
+</div>
+
+<script>
+// Hardcoded credentials (terrible idea)
+const USER = "admin";
+const PASS = "1234";
+
+function login() {
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+
+  if (u == USER && p == PASS) {
+    document.getElementById("loginResult").innerHTML = "Welcome admin!";
+  } else {
+    document.getElementById("loginResult").innerHTML = "Wrong credentials";
+  }
+}
+
+function search() {
+  const input = document.getElementById("search").value;
+
+  // vulnerable to XSS
+  document.getElementById("results").innerHTML = "You searched for: " + input;
+}
+</script>
+
+</body>
+</html>
